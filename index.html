@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Production Control - Mainframe & Distributed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #34495e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #2a5298;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section ul, .section ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .card h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th, table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .prayer-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-style: italic;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Introduction to Production Control</h1>
+        <p>Mainframe & Midrange Operations | Internal Training Guide</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#roles">Roles & Responsibilities</a></li>
+            <li><a href="#tools">Monitoring Tools</a></li>
+            <li><a href="#procedures">Procedures</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="prayer-box">
+            <p>"Oh! Most merciful God, We surrender our consciousness to you. Grant us, we beseech Thee, Ardently to desire, Prudently to study, Rightly to understand and behave well with others, Perfectly to fulfill which is pleasing to Thee!"</p>
+        </div>
+
+        <section id="overview" class="section">
+            <h2>What is Production Control?</h2>
+            <p>Production Control is a critical function in IT operations responsible for monitoring and managing batch processing systems across mainframe and midrange platforms. Production Control Analysts ensure that business-critical applications run smoothly, efficiently, and within defined Service Level Agreements (SLAs).</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🎯 Core Purpose</h4>
+                    <p>Monitor daily batch processes, handle abends, and ensure timely completion of critical jobs to maintain business operations.</p>
+                </div>
+                <div class="card">
+                    <h4>⏰ 24/7 Operations</h4>
+                    <p>Round-the-clock monitoring with shift patterns covering all time zones to support global business operations.</p>
+                </div>
+                <div class="card">
+                    <h4>🔧 Technical Expertise</h4>
+                <p>Deep knowledge of mainframe systems (z/OS, MVS), scheduling tools (CA7, Control-M, ESP), and JCL programming.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="roles" class="section">
+            <h2>Roles and Responsibilities</h2>
+            
+            <h3>Production Control Analyst Hierarchy</h3>
+            <table>
+                <tr>
+                    <th>Position</th>
+                    <th>Key Responsibilities</th>
+                </tr>
+                <tr>
+                    <td>Production Control Associate</td>
+                    <td>Entry-level monitoring, basic job restarts, ticket management</td>
+                </tr>
+                <tr>
+                    <td>Production Control Sr. Associate</td>
+                    <td>Advanced troubleshooting, training new associates</td>
+                </tr>
+                <tr>
+                    <td>Production Control Specialist</td>
+                    <td>Complex problem resolution, procedure documentation</td>
+                </tr>
+                <tr>
+                    <td>Production Control Lead</td>
+                    <td>Team coordination, cross-training, client communication</td>
+                </tr>
+                <tr>
+                    <td>Production Control Supervisor</td>
+                    <td>Performance management, escalation handling, SLA compliance</td>
+                </tr>
+                <tr>
+                    <td>Production Control Manager</td>
+                    <td>Strategic planning, client relationships, resource allocation</td>
+                </tr>
+            </table>
+
+            <div class="highlight-box">
+                <h3>Daily Responsibilities</h3>
+                <ul>
+                    <li>Monitor batch job streams using scheduling tools (CA7, Control-M, ESP, TWS)</li>
+                    <li>Respond to job abends and failures within SLA timeframes</li>
+                    <li>Open and manage incident tickets in Service Center/Remedy</li>
+                    <li>Perform call-outs to on-call support teams when required</li>
+                    <li>Complete shift turnovers and status reports</li>
+                    <li>Maintain check-off sheets for all critical processes</li>
+                    <li>Escalate SEV1/SEV2 issues to management and clients</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tools" class="section">
+            <h2>Monitoring Tools & Technologies</h2>
+            
+            <h3>Mainframe Scheduling Tools</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>CA-7</h4>
+                    <p>Computer Associates workload automation and scheduling system for mainframe environments.</p>
+                </div>
+                <div class="card">
+                    <h4>Control-M</h4>
+                    <p>BMC's enterprise job scheduling solution for mainframe and distributed systems.</p>
+                </div>
+                <div class="card">
+                    <h4>ESP (Cybermation)</h4>
+                    <p>Event-driven workload automation for complex scheduling requirements.</p>
+                </div>
+                <div class="card">
+                    <h4>TWS/OPC</h4>
+                    <p>IBM Tivoli Workload Scheduler for z/OS and Operations Planning and Control.</p>
+                </div>
+            </div>
+
+            <h3>Alert Monitoring Tools</h3>
+            <ul>
+                <li><strong>Netcool:</strong> Enterprise-level event management and service assurance</li>
+                <li><strong>Candle:</strong> Performance monitoring and management for mainframes</li>
+                <li><strong>WUP (What's Up Professional):</strong> Network and server monitoring</li>
+                <li><strong>NetIQ:</strong> Systems management and security solutions</li>
+            </ul>
+
+            <h3>Ticketing & Incident Management</h3>
+            <ul>
+                <li><strong>Service Center:</strong> Peregrine-based incident tracking and management</li>
+                <li><strong>BMC Remedy:</strong> IT Service Management platform</li>
+                <li><strong>ServiceNow:</strong> Cloud-based ITSM solution</li>
+            </ul>
+        </section>
+
+        <section id="procedures" class="section">
+            <h2>Standard Operating Procedures</h2>
+            
+            <h3>Shift Startup Checklist</h3>
+            <ol>
+                <li>Arrive 30 minutes before shift start</li>
+                <li>Check LAN connectivity and VPN access</li>
+                <li>Log into VOIP phone system</li>
+                <li>Open all monitoring applications (CA7, Control-M, Netcool, etc.)</li>
+                <li>Review email and overnight incidents</li>
+                <li>Receive warm turnover from previous shift</li>
+                <li>Review pending tickets and follow-up items</li>
+                <li>Check online region availability</li>
+            </ol>
+
+            <h3>Handling Job Abends</h3>
+            <div class="warning-box">
+                <strong>Critical:</strong> All job abends must be handled immediately following documented procedures. Never assume or experiment in production!
+            </div>
+            
+            <ol>
+                <li><strong>Identify:</strong> Note the job name, error code, and step that failed</li>
+                <li><strong>Document:</strong> Open incident ticket with severity level</li>
+                <li><strong>Analyze:</strong> Review job log, SDSF output, and error messages</li>
+                <li><strong>Consult:</strong> Check procedure documentation for resolution steps</li>
+                <li><strong>Action:</strong> Execute appropriate fix (restart, rerun, force complete, cancel)</li>
+                <li><strong>Escalate:</strong> Call on-call support if unable to resolve</li>
+                <li><strong>Update:</strong> Document all actions taken in the ticket</li>
+                <li><strong>Communicate:</strong> Inform client if SLA is impacted</li>
+            </ol>
+
+            <h3>Common CA7 Commands</h3>
+            <table>
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>LQ</td>
+                    <td>List all jobs in REQUEST, READY, and ACTIVE queues</td>
+                </tr>
+                <tr>
+                    <td>LIST</td>
+                    <td>Show jobs in FAILED/ABEND queue</td>
+                </tr>
+                <tr>
+                    <td>LRDY</td>
+                    <td>Display jobs stuck in READY queue</td>
+                </tr>
+                <tr>
+                    <td>LQ,ST=LATE</td>
+                    <td>Show jobs running past expected completion time</td>
+                </tr>
+                <tr>
+                    <td>RUN,JOB=jobname</td>
+                    <td>Manually start a job immediately</td>
+                </tr>
+                <tr>
+                    <td>FORCECOMPLETE,JOB=jobname</td>
+                    <td>Mark job as complete to continue batch stream</td>
+                </tr>
+                <tr>
+                    <td>CANCEL,JOB=jobname</td>
+                    <td>Cancel a running job</td>
+                </tr>
+                <tr>
+                    <td>REQUEUE,JOB=jobname</td>
+                    <td>Move job back to REQUEST queue</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="best-practices" class="section">
+            <h2>Best Practices & Professional Standards</h2>
+            
+            <h3>Communication Excellence</h3>
+            <ul>
+                <li>Speak slowly and clearly when on client calls</li>
+                <li>Repeat instructions back to confirm understanding</li>
+                <li>Document all communications in tickets with timestamps</li>
+                <li>Use professional language in all written communications</li>
+                <li>Never share personal contact information in tickets</li>
+                <li>Respond to emails within SLA timeframes</li>
+            </ul>
+
+            <h3>Workplace Professionalism</h3>
+            <div class="highlight-box">
+                <ul>
+                    <li>Maintain clean and organized workspace</li>
+                    <li>Wear professional business attire</li>
+                    <li>English-only communication on production floor</li>
+                    <li>No eating at workstations (use cafeteria)</li>
+                    <li>Limit personal calls and non-work browsing</li>
+                    <li>Properly shut down systems during shift handover</li>
+                </ul>
+            </div>
+
+            <h3>Continuous Learning</h3>
+            <p>The IT field changes rapidly. To remain effective:</p>
+            <ul>
+                <li>Complete mandatory training (ITIL, Six Sigma awareness)</li>
+                <li>Read technical documentation regularly</li>
+                <li>Learn procedures for multiple client systems (cross-training)</li>
+                <li>Stay updated on new technologies (Cloud Computing, Automation)</li>
+                <li>Obtain relevant certifications (ITIL, mainframe specializations)</li>
+                <li>Share knowledge with team members</li>
+            </ul>
+
+            <h3>Incident Management Best Practices</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>SEV1 - Critical</h4>
+                    <p>Response: 30 minutes<br>
+                    Examples: Production system down, major client impact, online unavailable</p>
+                </div>
+                <div class="card">
+                    <h4>SEV2 - High</h4>
+                    <p>Response: 30 minutes<br>
+                    Examples: Batch stream delays, non-critical job failures requiring call-out</p>
+                </div>
+                <div class="card">
+                    <h4>SEV3 - Medium</h4>
+                    <p>Response: 5 business hours<br>
+                    Examples: Non-urgent issues, scheduled changes</p>
+                </div>
+                <div class="card">
+                    <h4>SEV4 - Low</h4>
+                    <p>Response: 9 business hours<br>
+                    Examples: Information requests, documentation updates</p>
+                </div>
+            </div>
+
+            <h3>Key Success Factors</h3>
+            <div class="warning-box">
+                <strong>Remember:</strong> One mistake in production can lose the credibility of the entire department and impact thousands of end users. Handle each task with extreme care and attention to detail.
+            </div>
+            
+            <ul>
+                <li><strong>Attention to Detail:</strong> Every command matters in production</li>
+                <li><strong>Process Adherence:</strong> Follow documented procedures religiously</li>
+                <li><strong>Proactive Monitoring:</strong> Don't wait for alerts - actively watch systems</li>
+                <li><strong>Team Collaboration:</strong> Help colleagues, never let issues escalate alone</li>
+                <li><strong>Documentation:</strong> Keep detailed notes of all actions and findings</li>
+                <li><strong>Commitment:</strong> Production services requires dedicated, loyal team members</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Career Path in Production Control</h2>
+            <p>Production Control offers a stable and rewarding career in IT operations. With dedication and continuous learning, you can progress from Associate level to Manager, gaining expertise in:</p>
+            
+            <ul>
+                <li>Mainframe and midrange system operations</li>
+                <li>Workload automation and scheduling</li>
+                <li>Incident and problem management (ITIL framework)</li>
+                <li>Client relationship management</li>
+                <li>Team leadership and mentoring</li>
+                <li>Process improvement and automation</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h3>Professional Development</h3>
+                <p><strong>Certifications to Consider:</strong></p>
+                <ul>
+                    <li>ITIL Foundation (v3 or v4)</li>
+                    <li>Six Sigma Green Belt/Black Belt</li>
+                    <li>Mainframe specialist certifications (IBM, BMC, CA)</li>
+                    <li>MCSE/CCNA for distributed systems knowledge</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Important Reminders</h2>
+            
+            <div class="warning-box">
+                <h3>Critical Rules</h3>
+                <ul>
+                    <li><strong>Never</strong> perform actions without understanding the impact</li>
+                    <li><strong>Never</strong> share IDs and passwords</li>
+                    <li><strong>Always</strong> open tickets for all incidents - no exceptions</li>
+                    <li><strong>Always</strong> follow escalation procedures for SEV1/SEV2</li>
+                    <li><strong>Never</strong> leave requests unattended or unread</li>
+                    <li><strong>Always</strong> maintain confidentiality of client information</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Xerox Business Services - Production Control Training Guide</p>
+        <p>Internal Use Only | Confidential</p>
+    </footer>
+</body>
+</html>
